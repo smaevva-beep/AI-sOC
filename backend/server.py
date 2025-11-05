@@ -319,7 +319,7 @@ async def get_incident(incident_id: str):
 @app.post("/api/incidents/{incident_id}/analyze")
 async def analyze_incident(incident_id: str):
     """Perform AI analysis on an incident using LLM"""
-    incident = await incidents_collection.find_one({"id": incident_id})
+    incident = await incidents_collection.find_one({"id": incident_id}, {"_id": 0})
     if not incident:
         raise HTTPException(status_code=404, detail="Incident not found")
     
