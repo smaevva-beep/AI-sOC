@@ -547,7 +547,7 @@ async def get_severity_distribution():
 @app.get("/api/dashboard/recent-activity")
 async def get_recent_activity():
     """Get recent incident activity timeline"""
-    incidents = await incidents_collection.find({}).sort("created_at", -1).limit(10).to_list(length=10)
+    incidents = await incidents_collection.find({}, {"_id": 0}).sort("created_at", -1).limit(10).to_list(length=10)
     
     activity = []
     for inc in incidents:
