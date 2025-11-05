@@ -305,7 +305,7 @@ async def get_incidents(
     if severity:
         query["severity"] = severity
     
-    incidents = await incidents_collection.find(query).sort("created_at", -1).limit(limit).to_list(length=limit)
+    incidents = await incidents_collection.find(query, {"_id": 0}).sort("created_at", -1).limit(limit).to_list(length=limit)
     return {"incidents": incidents, "count": len(incidents)}
 
 @app.get("/api/incidents/{incident_id}")
