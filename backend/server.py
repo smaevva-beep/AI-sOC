@@ -493,14 +493,17 @@ Provide 5-8 actionable steps covering containment, eradication, and recovery pha
             "prerequisites": playbook_data.get("prerequisites", [])
         }
         
-        await playbooks_collection.insert_one(playbook)
+        # Insert and get the ID before returning
+        playbook_id = playbook["id"]
+        await playbooks_collection.insert_one(playbook.copy())
         
         # Update incident with playbook reference
         await incidents_collection.update_one(
             {"id": incident_id},
-            {"$set": {"playbook_id": playbook["id"], "updated_at": datetime.utcnow()}}
+            {"$set": {"playbook_id": playbook_id, "updated_at": datetime.utcnow()}}
         )
         
+        # Return without _id field
         return playbook
         
     except Exception as e:
