@@ -383,13 +383,13 @@ Be specific and actionable.
 @app.post("/api/incidents/{incident_id}/playbook")
 async def generate_playbook(incident_id: str):
     """Generate response playbook for an incident"""
-    incident = await incidents_collection.find_one({"id": incident_id})
+    incident = await incidents_collection.find_one({"id": incident_id}, {"_id": 0})
     if not incident:
         raise HTTPException(status_code=404, detail="Incident not found")
     
     # Check if playbook already exists
     if incident.get("playbook_id"):
-        playbook = await playbooks_collection.find_one({"id": incident["playbook_id"]})
+        playbook = await playbooks_collection.find_one({"id": incident["playbook_id"]}, {"_id": 0})
         if playbook:
             return playbook
     
