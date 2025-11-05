@@ -311,7 +311,7 @@ async def get_incidents(
 @app.get("/api/incidents/{incident_id}")
 async def get_incident(incident_id: str):
     """Get incident details by ID"""
-    incident = await incidents_collection.find_one({"id": incident_id})
+    incident = await incidents_collection.find_one({"id": incident_id}, {"_id": 0})
     if not incident:
         raise HTTPException(status_code=404, detail="Incident not found")
     return incident
